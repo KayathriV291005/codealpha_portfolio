@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kayathri V | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  height:100vh;
+  background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.container{
+  width:90%;
+  max-width:1100px;
+  background:#fff;
+  border-radius:20px;
+  padding:40px;
+  display:grid;
+  grid-template-columns: 1fr 1.2fr;
+  box-shadow:0 20px 40px rgba(0,0,0,0.2);
+}
+
+.menu{
+  position:absolute;
+  top:40px;
+  right:60px;
+}
+
+.menu a{
+  margin-left:20px;
+  text-decoration:none;
+  color:#333;
+  font-weight:500;
+}
+
+.menu a:hover{ color:#e75480; }
+
+.left h1{ font-size:18px; color:#555; }
+.left h2{ font-size:32px; margin:10px 0; }
+.left p{ line-height:1.6; margin-bottom:20px; }
+
+.icons a{
+  margin-right:15px;
+  font-size:20px;
+  color:#e75480;
+}
+
+.right{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.card{
+  background:#f7f7f7;
+  padding:20px;
+  border-radius:15px;
+  margin-bottom:15px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.card:hover{
+  background:#e75480;
+  color:#fff;
+  transform:translateY(-6px);
+}
+
+/* POPUP */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+
+.popup-content{
+  background:#fff;
+  padding:30px;
+  border-radius:15px;
+  width:90%;
+  max-width:600px;
+  max-height:80vh;
+  overflow-y:auto;
+}
+
+.popup-content button{
+  margin-top:20px;
+  padding:8px 15px;
+  border:none;
+  background:#e75480;
+  color:#fff;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+@media(max-width:900px){
+  .container{ grid-template-columns:1fr; }
+  .menu{ position:static; text-align:center; margin-bottom:20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<div class="menu">
+  <a href="#" onclick="openTextPopup('home')">Home</a>
+  <a href="#" onclick="openTextPopup('about')">About</a>
+  <a href="#" onclick="openFilePopup('projects/project1.html')">Projects</a>
+  <a href="#" onclick="openFilePopup('internships/internship1.html')">Internships</a>
+  <a href="#" onclick="openTextPopup('contact')">Contact</a>
+</div>
+
+<div class="container">
+
+  <!-- LEFT -->
+  <div class="left">
+    <h1>Hello, it’s me</h1>
+    <h2>Kayathri V</h2>
+    <p>Computer Science student & frontend / Web Developer.</p>
+
+    <div class="icons">
+      <a href="#"><i class="fab fa-linkedin"></i></a>
+      <a href="#"><i class="fab fa-github"></i></a>
+      <a href="#"><i class="fas fa-envelope"></i></a>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+    <div class="card" onclick="openTextPopup('about')">
+      <h3>About Me</h3>
+      <p>Skills & background</p>
+    </div>
+
+    <div class="card" onclick="openFilePopup('projects/project1.html')">
+      <h3>Projects</h3>
+      <p>My project works</p>
+    </div>
+
+    <div class="card" onclick="openFilePopup('internships/internship1.html')">
+      <h3>Internships</h3>
+      <p>My internship experience</p>
+    </div>
+
+    <div class="card" onclick="openTextPopup('contact')">
+      <h3>Contact</h3>
+      <p>Get in touch</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="popup-content" id="popupContent"></div>
+</div>
+
+<script>
+function openTextPopup(type){
+  const content = document.getElementById("popupContent");
+
+  if(type === "home")
+    content.innerHTML = "<h3>Welcome</h3><p>This is my portfolio.</p>";
+
+  if(type === "about")
+    content.innerHTML = "<h3>About Me</h3><p>frontend & Web Developer</p>";
+
+  if(type === "contact")
+    content.innerHTML = "<h3>Contact</h3><p>Email: kayathriv2910@gmail.com</p>";
+
+  content.innerHTML += "<button onclick='closePopup()'>Close</button>";
+  document.getElementById("popup").style.display="flex";
+}
+
+/* ✅ LOAD EXTERNAL FILE */
+function openFilePopup(file){
+  fetch(file)
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById("popupContent").innerHTML =
+        data + "<button onclick='closePopup()'>Close</button>";
+      document.getElementById("popup").style.display="flex";
+    })
+    .catch(() => {
+      document.getElementById("popupContent").innerHTML =
+        "<p>Content not found</p><button onclick='closePopup()'>Close</button>";
+      document.getElementById("popup").style.display="flex";
+    });
+}
+
+function closePopup(){
+  document.getElementById("popup").style.display="none";
+}
+</script>
+
+</body>
+</html>
